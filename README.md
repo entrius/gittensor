@@ -14,7 +14,13 @@ Incentivize open source contributions.
 
 ## Introduction
 
-[Gittensor](https://gittensor.io/) is a [Bittensor subnet](https://docs.learnbittensor.org/subnets/understanding-subnets) (SN74) that accelerates open source software development by rewarding meaningful contributions. Miners earn TAO by making real, merged pull requests to recognized open source repositories.
+> [!IMPORTANT]
+> **Check reward allocation before registering on SN74 or sharing a GitHub token with validators.**
+> Check the [repository list on main](https://github.com/entrius/gittensor/blob/main/gittensor/validator/weights/master_repositories.json) and `OSS_EMISSION_SHARE` in [the production configuration](https://github.com/entrius/gittensor/blob/main/gittensor/constants.py).
+> An empty list means no repository can earn PR or issue rewards. When `OSS_EMISSION_SHARE` is also `1.0`, the compute pool is zero and all miner emissions are recycled, as in [#1839](https://github.com/entrius/gittensor/pull/1839).
+> Registration can still cost TAO. These checks require no wallet or token.
+
+[Gittensor](https://gittensor.io/) is a [Bittensor subnet](https://docs.learnbittensor.org/subnets/understanding-subnets) (SN74) that accelerates open source software development by rewarding meaningful contributions. When rewards are enabled, eligible merged pull requests to recognized repositories can earn emissions.
 
 ## How it Works
 
@@ -34,7 +40,7 @@ The result: a sustainable incentive layer that channels resources toward buildin
 
 ## Miners
 
-No miner neuron required — just register your GitHub PAT with validators using the CLI.
+Check the [reward allocation](#introduction) first. If your target repository has a positive allocation, you can register your GitHub PAT with validators using the CLI. No miner neuron is required for open source contributions.
 
 ```bash
 # Install
